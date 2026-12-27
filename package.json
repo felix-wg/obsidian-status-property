@@ -2,6 +2,7 @@
   "name": "status-properties",
   "version": "0.1.0",
   "description": "Adds a status property type with predefined values to Obsidian.",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

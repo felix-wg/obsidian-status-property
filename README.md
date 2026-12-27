@@ -110,3 +110,7 @@ Reload the plugin in Obsidian after each build.
 ## Use of AI
 
 The code, tests and documentation of this plugin were written with the help of AI.
+
+## License
+
+This plugin is licensed under the [MIT License](LICENSE).
