@@ -1,6 +1,6 @@
 {
   "id": "status-properties",
-  "name": "Status Properties",
+  "name": "Status Property",
   "version": "0.1.0",
   "minAppVersion": "1.16.0",
   "description": "Adds a status property type with predefined values.",
