@@ -106,3 +106,7 @@ ln -s <repository> <vault>/.obsidian/plugins/status-properties
 ```
 
 Reload the plugin in Obsidian after each build.
+
+## Use of AI
+
+The code, tests and documentation of this plugin were written with the help of AI.
