@@ -42,8 +42,8 @@ export const DEFAULT_SETTINGS: StatusPropertiesSettings = {
       ...DEFAULT_PROPERTY_CONFIG,
       name: "status",
       options: [
-        { name: "Offen", emoji: "📝", color: "#086ddd" },
-        { name: "Erledigt", emoji: "✅", color: "#08b94e" },
+        { name: "Open", emoji: "📝", color: "#086ddd" },
+        { name: "Done", emoji: "✅", color: "#08b94e" },
       ],
     },
   ],
