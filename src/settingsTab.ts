@@ -1,4 +1,5 @@
 import {
+  Notice,
   PluginSettingTab,
   type Setting,
   type SettingDefinitionItem,
@@ -12,6 +13,10 @@ import {
   type StatusOption,
   type StatusProperty,
 } from "./settings";
+
+const TEMPLATE_EXAMPLE = "status: Open";
+const TEMPLATER_EXAMPLE =
+  'status: <% await tp.system.suggester((status) => status, tp.app.plugins.plugins["status-properties"].api.getStatuses("status")) %>';
 
 /** Settings tab to define status properties and their allowed values for the whole vault. */
 export class StatusPropertiesSettingTab extends PluginSettingTab {
@@ -53,6 +58,28 @@ export class StatusPropertiesSettingTab extends PluginSettingTab {
           properties.splice(index, 1);
           this.saveAndUpdate();
         },
+      },
+      {
+        type: "group",
+        heading: "Use in templates",
+        items: [
+          {
+            name: "Templates",
+            desc: createExampleDescription(
+              "To start every new note with the same status, add the property with one of your statuses to the properties of the template:",
+              TEMPLATE_EXAMPLE,
+            ),
+            render: (setting) => addCopyButton(setting, TEMPLATE_EXAMPLE),
+          },
+          {
+            name: "Templater",
+            desc: createExampleDescription(
+              "To select a status when a note is created, add this line to the properties of the template in source mode. For another property, replace both the name at the start and the name in getStatuses:",
+              TEMPLATER_EXAMPLE,
+            ),
+            render: (setting) => addCopyButton(setting, TEMPLATER_EXAMPLE),
+          },
+        ],
       },
     ];
   }
@@ -237,6 +264,38 @@ export class StatusPropertiesSettingTab extends PluginSettingTab {
   private saveAndUpdate(): void {
     void this.plugin.saveSettings();
     this.update();
+  }
+}
+
+function createExampleDescription(
+  text: string,
+  example: string,
+): DocumentFragment {
+  return createFragment((fragment) => {
+    fragment.createDiv({ text });
+    fragment.createEl("code", {
+      text: example,
+      cls: "status-properties-example",
+    });
+  });
+}
+
+function addCopyButton(setting: Setting, example: string): void {
+  setting.addExtraButton((button) =>
+    button
+      .setIcon("copy")
+      .setTooltip("Copy example")
+      .onClick(() => void copyExample(example)),
+  );
+}
+
+async function copyExample(example: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(example);
+    new Notice("Example copied.");
+  } catch (error) {
+    console.error("Status Properties: failed to copy the example", error);
+    new Notice("Could not copy the example.");
   }
 }
 

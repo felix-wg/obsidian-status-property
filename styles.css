@@ -143,3 +143,9 @@ input[type="text"].status-properties-emoji-input {
   width: 64px;
   text-align: center;
 }
+
+.status-properties-example {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  user-select: text;
+}
