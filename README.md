@@ -4,10 +4,12 @@ An [Obsidian](https://obsidian.md) plugin that adds a **status** property type: 
 
 You define the statuses once for the whole vault. They work in notes, [Bases](https://obsidian.md/help/bases) and Bases kanban boards.
 
+![Kanban board with the columns Open, In Progress, Tested and Done in the colors of their statuses](images/kanban.webp)
+
 Notes only contain the plain status name, so your data stays readable without the plugin:
 
 ```yaml
-status: In progress
+status: In Progress
 ```
 
 ## Features
@@ -42,6 +44,18 @@ The plugin requires Obsidian 1.16.0 or later. It is not in the community plugin 
 1. Open **Settings > Status Properties**. A `status` property with two example statuses is already there.
 2. Open the property to edit its statuses, or add another property such as `priority`.
 3. Add the property to a note and select a status from the dropdown.
+
+Define the statuses with their colors and emojis in the settings:
+
+<img src="images/settings.png" width="656" alt="Settings with the statuses Open, In Progress, Tested and Done and their colors">
+
+Select a status in the properties of a note:
+
+<img src="images/dropdown.png" width="284" alt="Opened status dropdown in the properties of a note">
+
+The same dropdown is available in Bases tables:
+
+<img src="images/table.png" width="366" alt="Bases table with a status dropdown in each row">
 
 ### Options
 
