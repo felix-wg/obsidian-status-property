@@ -1,0 +1,145 @@
+/* Status dropdown in notes and base tables */
+
+button.status-properties-dropdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--size-4-1);
+  max-width: 100%;
+  height: auto;
+  min-height: var(--input-height);
+  padding: 0 var(--size-4-2);
+  border-radius: var(--input-radius);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+button.status-properties-dropdown:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+button.status-properties-dropdown:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+button.status-properties-dropdown.is-empty {
+  color: var(--text-faint);
+}
+
+button.status-properties-dropdown.is-invalid {
+  color: var(--text-error);
+}
+
+.is-mobile button.status-properties-dropdown {
+  min-height: 44px;
+}
+
+.status-properties-dropdown svg {
+  display: block;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.status-properties-chevron {
+  color: var(--text-muted);
+}
+
+.status-properties-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * Status color and emoji
+ * Drawn as a pseudo-element, so text that Obsidian renders stays unchanged.
+ */
+
+[data-status-emoji]::before,
+[data-status-style="dot"]::before {
+  content: attr(data-status-emoji);
+  display: inline-block;
+  flex-shrink: 0;
+  min-height: 1em;
+  margin-inline-end: var(--size-4-1);
+}
+
+[data-status-style="dot"]::before {
+  min-width: 10px;
+  background: radial-gradient(
+      circle closest-side,
+      var(--status-color) 95%,
+      transparent
+    )
+    left center / 10px 10px no-repeat;
+}
+
+[data-status-style="dot"][data-status-emoji]::before {
+  padding-inline-start: 18px;
+}
+
+[data-status-style="chip"] {
+  width: fit-content;
+  padding: 2px var(--size-4-2);
+  border-radius: var(--radius-l);
+  background-color: color-mix(in srgb, var(--status-color) 25%, transparent);
+}
+
+/* Card values fill a 24px line up to the card edge, so the chip is inset to line up with the label. */
+.bases-kanban-card-property [data-status-style="chip"] {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 20px;
+  min-height: 0;
+  max-width: calc(100% - 2 * var(--size-4-2));
+  margin: 2px var(--size-4-2);
+  padding-block: 0;
+}
+
+/* Mixed with the theme's text color to stay readable in light and dark mode. */
+[data-status-style="text"],
+button.status-properties-dropdown[data-status-style="text"] {
+  color: color-mix(in srgb, var(--status-color) 70%, var(--text-normal));
+}
+
+button.status-properties-dropdown[data-status-style="chip"] {
+  min-height: 24px;
+  border-radius: var(--radius-l);
+  background-color: color-mix(in srgb, var(--status-color) 25%, transparent);
+}
+
+button.status-properties-dropdown[data-status-style="chip"]:hover {
+  background-color: color-mix(in srgb, var(--status-color) 40%, transparent);
+}
+
+.is-mobile button.status-properties-dropdown[data-status-style="chip"] {
+  min-height: 44px;
+}
+
+/* Kanban columns */
+
+[data-status-column="column"],
+[data-status-column="header"] .bases-kanban-column-header {
+  border-radius: var(--radius-m);
+  background-color: color-mix(
+    in srgb,
+    var(--status-color) 15%,
+    var(--background-primary)
+  );
+}
+
+[data-status-column="column"] .bases-kanban-column-header,
+[data-status-column="column"] .bases-kanban-column-content {
+  background-color: transparent;
+}
+
+/* Settings */
+
+input[type="text"].status-properties-emoji-input {
+  width: 64px;
+  text-align: center;
+}
