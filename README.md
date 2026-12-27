@@ -113,4 +113,6 @@ The code, tests and documentation of this plugin were written with the help of A
 
 ## License
 
-This plugin is licensed under the [MIT License](LICENSE).
+Copyright (C) 2026 Felix Wagner
+
+This plugin is licensed under the [GNU General Public License v3.0](LICENSE).
