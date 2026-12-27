@@ -20,16 +20,20 @@ const TEMPLATER_EXAMPLE =
 
 /** Settings tab to define status properties and their allowed values for the whole vault. */
 export class StatusPropertiesSettingTab extends PluginSettingTab {
+  /** Whether a name was edited since the definitions were created, so the overview is outdated. */
+  private hasOutdatedNames = false;
+
   constructor(private readonly plugin: StatusPropertiesPlugin) {
     super(plugin.app, plugin);
   }
 
   override getSettingDefinitions(): SettingDefinitionItem[] {
+    this.hasOutdatedNames = false;
     const { properties } = this.plugin.settings;
 
     return [
       {
-        name: "About status properties",
+        name: "About Status Property",
         desc: "A property with one of these names only offers the statuses defined for it. Removed or renamed properties keep the status type until the plugin is reloaded.",
       },
       {
@@ -112,9 +116,11 @@ export class StatusPropertiesSettingTab extends PluginSettingTab {
                 .setValue(property.name)
                 .onChange((value) => {
                   property.name = value.trim();
+                  this.hasOutdatedNames = true;
                   void this.plugin.saveSettings();
                 }),
             );
+            return () => this.updateOutdatedNames();
           },
         },
         {
@@ -233,6 +239,7 @@ export class StatusPropertiesSettingTab extends PluginSettingTab {
           .setValue(option.name)
           .onChange((value) => {
             option.name = value.trim();
+            this.hasOutdatedNames = true;
             void this.plugin.saveSettings();
           });
         text.inputEl.setAttribute("aria-label", "Name");
@@ -259,6 +266,19 @@ export class StatusPropertiesSettingTab extends PluginSettingTab {
     setting.controlEl
       .querySelector('input[type="color"]')
       ?.setAttribute("aria-label", "Color");
+  }
+
+  /**
+   * Refreshes the overview after a property page is closed.
+   * Updating while typing would render the page again and remove the focus from the input.
+   */
+  private updateOutdatedNames(): void {
+    // Runs during the teardown of the page, so the update has to wait until it is finished.
+    window.setTimeout(() => {
+      if (this.hasOutdatedNames) {
+        this.update();
+      }
+    });
   }
 
   private saveAndUpdate(): void {
