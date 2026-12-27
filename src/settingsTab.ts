@@ -16,7 +16,7 @@ import {
 
 const TEMPLATE_EXAMPLE = "status: Open";
 const TEMPLATER_EXAMPLE =
-  'status: <% await tp.system.suggester((status) => status, tp.app.plugins.plugins["status-properties"].api.getStatuses("status")) %>';
+  'status: <% await tp.system.suggester((status) => status, tp.app.plugins.plugins["status-property"].api.getStatuses("status")) %>';
 
 /** Settings tab to define status properties and their allowed values for the whole vault. */
 export class StatusPropertiesSettingTab extends PluginSettingTab {
@@ -224,7 +224,7 @@ export class StatusPropertiesSettingTab extends PluginSettingTab {
             option.emoji = value.trim() || undefined;
             void this.plugin.saveSettings();
           });
-        text.inputEl.addClass("status-properties-emoji-input");
+        text.inputEl.addClass("status-property-emoji-input");
         text.inputEl.setAttribute("aria-label", "Emoji");
       })
       .addText((text) => {
@@ -275,7 +275,7 @@ function createExampleDescription(
     fragment.createDiv({ text });
     fragment.createEl("code", {
       text: example,
-      cls: "status-properties-example",
+      cls: "status-property-example",
     });
   });
 }
@@ -294,7 +294,7 @@ async function copyExample(example: string): Promise<void> {
     await navigator.clipboard.writeText(example);
     new Notice("Example copied.");
   } catch (error) {
-    console.error("Status Properties: failed to copy the example", error);
+    console.error("Status Property: failed to copy the example", error);
     new Notice("Could not copy the example.");
   }
 }

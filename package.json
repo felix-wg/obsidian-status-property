@@ -1,5 +1,5 @@
 {
-  "name": "status-properties",
+  "name": "status-property",
   "version": "0.1.0",
   "description": "Adds a status property type with predefined values to Obsidian.",
   "license": "GPL-3.0-only",

@@ -1,6 +1,6 @@
 /* Status dropdown in notes and base tables */
 
-button.status-properties-dropdown {
+button.status-property-dropdown {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
@@ -17,37 +17,37 @@ button.status-properties-dropdown {
   cursor: pointer;
 }
 
-button.status-properties-dropdown:hover {
+button.status-property-dropdown:hover {
   background-color: var(--background-modifier-hover);
 }
 
-button.status-properties-dropdown:focus-visible {
+button.status-property-dropdown:focus-visible {
   box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
 }
 
-button.status-properties-dropdown.is-empty {
+button.status-property-dropdown.is-empty {
   color: var(--text-faint);
 }
 
-button.status-properties-dropdown.is-invalid {
+button.status-property-dropdown.is-invalid {
   color: var(--text-error);
 }
 
-.is-mobile button.status-properties-dropdown {
+.is-mobile button.status-property-dropdown {
   min-height: 44px;
 }
 
-.status-properties-dropdown svg {
+.status-property-dropdown svg {
   display: block;
   width: var(--icon-xs);
   height: var(--icon-xs);
 }
 
-.status-properties-chevron {
+.status-property-chevron {
   color: var(--text-muted);
 }
 
-.status-properties-name {
+.status-property-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -102,21 +102,21 @@ button.status-properties-dropdown.is-invalid {
 
 /* Mixed with the theme's text color to stay readable in light and dark mode. */
 [data-status-style="text"],
-button.status-properties-dropdown[data-status-style="text"] {
+button.status-property-dropdown[data-status-style="text"] {
   color: color-mix(in srgb, var(--status-color) 70%, var(--text-normal));
 }
 
-button.status-properties-dropdown[data-status-style="chip"] {
+button.status-property-dropdown[data-status-style="chip"] {
   min-height: 24px;
   border-radius: var(--radius-l);
   background-color: color-mix(in srgb, var(--status-color) 25%, transparent);
 }
 
-button.status-properties-dropdown[data-status-style="chip"]:hover {
+button.status-property-dropdown[data-status-style="chip"]:hover {
   background-color: color-mix(in srgb, var(--status-color) 40%, transparent);
 }
 
-.is-mobile button.status-properties-dropdown[data-status-style="chip"] {
+.is-mobile button.status-property-dropdown[data-status-style="chip"] {
   min-height: 44px;
 }
 
@@ -139,12 +139,12 @@ button.status-properties-dropdown[data-status-style="chip"]:hover {
 
 /* Settings */
 
-input[type="text"].status-properties-emoji-input {
+input[type="text"].status-property-emoji-input {
   width: 64px;
   text-align: center;
 }
 
-.status-properties-example {
+.status-property-example {
   overflow-wrap: anywhere;
   white-space: normal;
   user-select: text;

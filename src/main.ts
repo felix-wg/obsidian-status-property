@@ -32,7 +32,7 @@ export default class StatusPropertiesPlugin extends Plugin {
     structuredClone(DEFAULT_SETTINGS);
   /**
    * Public API for scripts and template plugins such as Templater.
-   * Available as `app.plugins.plugins["status-properties"].api`.
+   * Available as `app.plugins.plugins["status-property"].api`.
    */
   readonly api = {
     /**
@@ -56,7 +56,7 @@ export default class StatusPropertiesPlugin extends Plugin {
     const widgets = this.app.metadataTypeManager?.registeredTypeWidgets;
     if (!widgets) {
       new Notice(
-        "Status Properties is not compatible with this version of Obsidian.",
+        "Status Property is not compatible with this version of Obsidian.",
       );
       return;
     }
@@ -297,5 +297,5 @@ function getStatusNames(
 }
 
 function logUpdateError(file: TFile, error: unknown): void {
-  console.error(`Status Properties: failed to update ${file.path}`, error);
+  console.error(`Status Property: failed to update ${file.path}`, error);
 }

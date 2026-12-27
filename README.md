@@ -1,4 +1,4 @@
-# Status Properties
+# Status Property
 
 An [Obsidian](https://obsidian.md) plugin that adds a **status** property type: a dropdown that only offers the values you defined, with optional colors and emojis.
 
@@ -24,10 +24,10 @@ status: In Progress
 
 The plugin requires Obsidian 1.16.0 or later. It is not in the community plugin directory yet, so you have to build it yourself.
 
-1. Clone the repository into the plugin folder of your vault. The folder must be named `status-properties`.
+1. Clone the repository into the plugin folder of your vault. The folder must be named `status-property`.
 
    ```bash
-   git clone https://github.com/felix-wg/obsidian-status-property.git <vault>/.obsidian/plugins/status-properties
+   git clone https://github.com/felix-wg/obsidian-status-property.git <vault>/.obsidian/plugins/status-property
    ```
 
 2. Install the dependencies and build the plugin in that folder.
@@ -37,11 +37,11 @@ The plugin requires Obsidian 1.16.0 or later. It is not in the community plugin 
    npm run build
    ```
 
-3. Restart Obsidian and enable **Status Properties** under **Settings > Community plugins**.
+3. Restart Obsidian and enable **Status Property** under **Settings > Community plugins**.
 
 ## Usage
 
-1. Open **Settings > Status Properties**. A `status` property with two example statuses is already there.
+1. Open **Settings > Status Property**. A `status` property with two example statuses is already there.
 2. Open the property to edit its statuses, or add another property such as `priority`.
 3. Add the property to a note and select a status from the dropdown.
 
@@ -87,7 +87,7 @@ status: Open
 With Templater, you can select one of the defined statuses when the note is created:
 
 ```yaml
-status: <% await tp.system.suggester((status) => status, tp.app.plugins.plugins["status-properties"].api.getStatuses("status")) %>
+status: <% await tp.system.suggester((status) => status, tp.app.plugins.plugins["status-property"].api.getStatuses("status")) %>
 ```
 
 `getStatuses(propertyName)` returns the status names in the order of your settings and throws an error if the property is not defined.
@@ -116,7 +116,7 @@ Install the dependencies once with `npm install`.
 To develop outside of your vault, link the repository into the plugin folder:
 
 ```bash
-ln -s <repository> <vault>/.obsidian/plugins/status-properties
+ln -s <repository> <vault>/.obsidian/plugins/status-property
 ```
 
 Reload the plugin in Obsidian after each build.

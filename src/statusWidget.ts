@@ -8,7 +8,7 @@ import {
 import { isTemplateExpression, type StatusProperty } from "./settings";
 import { applyStatusStyle } from "./statusStyle";
 
-export const STATUS_TYPE = "status-properties";
+export const STATUS_TYPE = "status-property";
 
 /** Returns the definition of a status property, or `undefined` if there is none. */
 type GetProperty = (propertyName: string) => StatusProperty | undefined;
@@ -45,7 +45,7 @@ class StatusDropdown implements PropertyWidgetComponent {
     private readonly getProperty: GetProperty,
   ) {
     this.buttonEl = containerEl.createEl("button", {
-      cls: "status-properties-dropdown",
+      cls: "status-property-dropdown",
       attr: { type: "button", "aria-haspopup": "menu" },
     });
     this.buttonEl.addEventListener("click", (event) => {
@@ -84,11 +84,11 @@ class StatusDropdown implements PropertyWidgetComponent {
       setIcon(this.buttonEl.createSpan(), "alert-triangle");
     }
     this.buttonEl.createSpan({
-      cls: "status-properties-name",
+      cls: "status-property-name",
       text: this.value || "Empty",
     });
     setIcon(
-      this.buttonEl.createSpan("status-properties-chevron"),
+      this.buttonEl.createSpan("status-property-chevron"),
       "chevron-down",
     );
     this.buttonEl.setAttribute(
